@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>محصولات | گلباران</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f5f7ef;
+      --surface: #ffffff;
+      --surface-soft: #edf4e6;
+      --text: #203728;
+      --muted: #5c6f63;
+      --line: #d6e2d1;
+      --primary: #2f7d4e;
+      --primary-dark: #24613d;
+      --accent: #d9911c;
+      --radius-lg: 22px;
+      --radius-md: 14px;
+      --shadow-soft: 0 14px 34px rgba(35, 69, 48, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Vazirmatn", sans-serif;
+      background:
+        radial-gradient(circle at 8% 0%, rgba(143, 191, 105, 0.22), transparent 24%),
+        radial-gradient(circle at 95% 10%, rgba(217, 145, 28, 0.16), transparent 21%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.8;
+    }
+
+    .container {
+      width: min(1140px, 92%);
+      margin-inline: auto;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(245, 247, 239, 0.9);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(47, 125, 78, 0.1);
+    }
+
+    .nav {
+      height: 74px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      text-decoration: none;
+      color: var(--text);
+      font-size: 1.1rem;
+      font-weight: 800;
+    }
+
+    .badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      background: linear-gradient(130deg, var(--primary), #79ad5b);
+    }
+
+    .menu {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      list-style: none;
+    }
+
+    .menu a {
+      text-decoration: none;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .menu a:hover,
+    .menu .active {
+      color: var(--primary);
+    }
+
+    .hero {
+      padding: 42px 0 20px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 320px;
+      gap: 18px;
+    }
+
+    .hero-main {
+      background: linear-gradient(145deg, rgba(47, 125, 78, 0.12), rgba(255, 255, 255, 0.92));
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 28px 24px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .hero-main h1 {
+      font-size: clamp(1.7rem, 3.5vw, 2.8rem);
+      line-height: 1.35;
+      margin-bottom: 8px;
+    }
+
+    .hero-main p {
+      color: var(--muted);
+      max-width: 65ch;
+      margin-bottom: 18px;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .chip {
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid #bfd5b4;
+      background: #f1f8ea;
+      color: var(--primary-dark);
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .hero-side {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      min-height: 220px;
+      background:
+        linear-gradient(150deg, rgba(36, 97, 61, 0.52), rgba(0, 0, 0, 0.14)),
+        url("https://images.unsplash.com/photo-1455656678494-4d1b5f3e7ad4?auto=format&fit=crop&w=900&q=80") center/cover;
+      position: relative;
+    }
+
+    .hero-side span {
+      position: absolute;
+      inset-inline-start: 14px;
+      bottom: 14px;
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 270px 1fr;
+      gap: 18px;
+      padding-bottom: 44px;
+    }
+
+    .panel,
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+    }
+
+    .panel {
+      padding: 16px;
+      position: sticky;
+      top: 92px;
+      height: fit-content;
+    }
+
+    .panel h2 {
+      font-size: 1rem;
+      margin-bottom: 10px;
+    }
+
+    .filter-group {
+      margin-top: 14px;
+      border-top: 1px dashed #d6e2d1;
+      padding-top: 14px;
+    }
+
+    .filter-list {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .toolbar {
+      margin-bottom: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: var(--surface-soft);
+      border: 1px solid #d2e1cb;
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+
+    .toolbar strong {
+      color: var(--primary-dark);
+    }
+
+    .toolbar select {
+      border: 1px solid #bfd0b7;
+      border-radius: 9px;
+      padding: 7px 9px;
+      font-family: inherit;
+      background: #fff;
+      color: var(--text);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      padding: 12px;
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .card img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-bottom: 9px;
+    }
+
+    .card h3 {
+      font-size: 1rem;
+      margin-bottom: 3px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.88rem;
+      min-height: 48px;
+    }
+
+    .meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 9px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .price {
+      margin-top: 7px;
+      font-size: 1rem;
+      color: var(--primary);
+      font-weight: 800;
+    }
+
+    .actions {
+      margin-top: 10px;
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 0.86rem;
+      font-family: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: linear-gradient(130deg, var(--primary), var(--primary-dark));
+      color: #fff;
+      flex: 1;
+    }
+
+    .btn-ghost {
+      background: #f2f6ef;
+      color: var(--primary-dark);
+      border: 1px solid #c7d7c0;
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 20px 0 26px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    @media (max-width: 1040px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-side {
+        min-height: 180px;
+      }
+
+      .layout {
+        grid-template-columns: 1fr;
+      }
+
+      .panel {
+        position: static;
+      }
+
+      .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 680px) {
+      .menu {
+        display: none;
+      }
+
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="container nav">
+      <a class="brand" href="/">
+        <span class="badge">🌿</span>
+        <span>گلباران</span>
+      </a>
+      <ul class="menu">
+        <li><a href="/">خانه</a></li>
+        <li><a class="active" href="/products.html">محصولات</a></li>
+        <li><a href="/">دسته‌بندی</a></li>
+        <li><a href="/">تماس</a></li>
+      </ul>
+      <button class="btn btn-ghost">سبد خرید</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-grid">
+        <article class="hero-main">
+          <h1>محصولات تازه و منتخب برای خانه، هدیه و محیط کار</h1>
+          <p>
+            از گیاهان مقاوم آپارتمانی تا باکس‌های گل خاص، اینجا هر محصول با عکس واقعی،
+            راهنمای نگهداری و ارسال سریع آماده انتخابه.
+          </p>
+          <div class="chips">
+            <span class="chip">ارسال فوری امروز</span>
+            <span class="chip">۷ روز ضمانت تازگی</span>
+            <span class="chip">مشاوره نگهداری رایگان</span>
+          </div>
+        </article>
+        <aside class="hero-side">
+          <span>پیشنهاد هفته: باکس رز کلاسیک با ۱۲٪ تخفیف</span>
+        </aside>
+      </div>
+    </section>
+
+    <section class="layout">
+      <aside class="panel">
+        <h2>فیلتر محصولات</h2>
+
+        <div class="filter-group">
+          <h2>دسته‌بندی</h2>
+          <ul class="filter-list">
+            <li><label><input type="checkbox" checked /> گیاهان آپارتمانی</label></li>
+            <li><label><input type="checkbox" checked /> باکس گل هدیه</label></li>
+            <li><label><input type="checkbox" /> گل شاخه‌ای</label></li>
+            <li><label><input type="checkbox" /> گلدان و اکسسوری</label></li>
+          </ul>
+        </div>
+
+        <div class="filter-group">
+          <h2>محدوده قیمت</h2>
+          <ul class="filter-list">
+            <li><label><input type="radio" name="price" checked /> زیر ۱ میلیون</label></li>
+            <li><label><input type="radio" name="price" /> ۱ تا ۲ میلیون</label></li>
+            <li><label><input type="radio" name="price" /> بالای ۲ میلیون</label></li>
+          </ul>
+        </div>
+
+        <div class="filter-group">
+          <h2>شرایط ارسال</h2>
+          <ul class="filter-list">
+            <li><label><input type="checkbox" checked /> ارسال فوری</label></li>
+            <li><label><input type="checkbox" /> مناسب هدیه</label></li>
+          </ul>
+        </div>
+      </aside>
+
+      <section>
+        <div class="toolbar">
+          <span><strong>۲۴ محصول</strong> برای شما پیدا شد</span>
+          <label>
+            مرتب‌سازی:
+            <select>
+              <option>پرفروش‌ترین</option>
+              <option>جدیدترین</option>
+              <option>ارزان‌ترین</option>
+              <option>گران‌ترین</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="grid">
+          <article class="card">
+            <img src="https://images.unsplash.com/photo-1485955900006-10f4d324d411?auto=format&fit=crop&w=900&q=80" alt="پتوس ابلق" />
+            <h3>پتوس ابلق ممتاز</h3>
+            <p>گیاه کم‌دردسر برای نور متوسط، مناسب اتاق نشیمن و دفتر کار.</p>
+            <div class="meta"><span>⭐ ۴.۸</span><span>ارسال امروز</span></div>
+            <div class="price">۸۹۰٬۰۰۰ تومان</div>
+            <div class="actions"><button class="btn btn-primary">افزودن به سبد</button><button class="btn btn-ghost">جزئیات</button></div>
+          </article>
+
+          <article class="card">
+            <img src="https://images.unsplash.com/photo-1463320898484-cdee8141c787?auto=format&fit=crop&w=900&q=80" alt="باکس رز" />
+            <h3>باکس رز پریمیوم</h3>
+            <p>ترکیب رز هلندی با بسته‌بندی لوکس برای تولد و سالگرد.</p>
+            <div class="meta"><span>⭐ ۴.۹</span><span>پرفروش</span></div>
+            <div class="price">۱٬۷۹۰٬۰۰۰ تومان</div>
+            <div class="actions"><button class="btn btn-primary">افزودن به سبد</button><button class="btn btn-ghost">جزئیات</button></div>
+          </article>
+
+          <article class="card">
+            <img src="https://images.unsplash.com/photo-1455659817273-f96807779a8a?auto=format&fit=crop&w=900&q=80" alt="فیکوس" />
+            <h3>فیکوس الاستیکا</h3>
+            <p>برگ‌های پهن و براق برای دکورهای مدرن با نگهداری ساده.</p>
+            <div class="meta"><span>⭐ ۴.۷</span><span>ضمانت تازگی</span></div>
+            <div class="price">۱٬۱۲۰٬۰۰۰ تومان</div>
+            <div class="actions"><button class="btn btn-primary">افزودن به سبد</button><button class="btn btn-ghost">جزئیات</button></div>
+          </article>
+
+          <article class="card">
+            <img src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=900&q=80" alt="باکس گل صورتی" />
+            <h3>باکس گل صورتی</h3>
+            <p>چیدمان لطیف با کارت تبریک شخصی‌سازی‌شده و روبان ساتن.</p>
+            <div class="meta"><span>⭐ ۴.۶</span><span>هدیه‌محور</span></div>
+            <div class="price">۱٬۴۵۰٬۰۰۰ تومان</div>
+            <div class="actions"><button class="btn btn-primary">افزودن به سبد</button><button class="btn btn-ghost">جزئیات</button></div>
+          </article>
+
+          <article class="card">
+            <img src="https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?auto=format&fit=crop&w=900&q=80" alt="دسته گل شاخه ای" />
+            <h3>دسته گل رز و لیلیوم</h3>
+            <p>گل‌آرایی کلاسیک و شیک با ماندگاری بالا و عطر دلنشین.</p>
+            <div class="meta"><span>⭐ ۴.۹</span><span>آماده ارسال</span></div>
+            <div class="price">۲٬۱۰۰٬۰۰۰ تومان</div>
+            <div class="actions"><button class="btn btn-primary">افزودن به سبد</button><button class="btn btn-ghost">جزئیات</button></div>
+          </article>
+
+          <article class="card">
+            <img src="https://images.unsplash.com/photo-1488330890490-c291ecf62571?auto=format&fit=crop&w=900&q=80" alt="گلدان دکوری" />
+            <h3>گلدان سرامیکی مدرن</h3>
+            <p>مناسب پتوس و سانسوریا، با لعاب مقاوم و طراحی مینیمال.</p>
+            <div class="meta"><span>⭐ ۴.۵</span><span>اکسسوری</span></div>
+            <div class="price">۵۸۰٬۰۰۰ تومان</div>
+            <div class="actions"><button class="btn btn-primary">افزودن به سبد</button><button class="btn btn-ghost">جزئیات</button></div>
+          </article>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer>
+    © ۱۴۰۵ گلباران - انتخاب مطمئن برای خرید گل و گیاه
+  </footer>
+</body>
+</html>
