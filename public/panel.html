@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>پنل کاربری | گلباران</title>
+  <style>
+    body { font-family: "RokhFaNum", Tahoma, "Segoe UI", sans-serif; background: #f4f8ef; color: #203728; margin: 0; }
+    .wrap { width: min(760px, 92%); margin: 38px auto; }
+    .card { background: #fff; border: 1px solid #d5e2cf; border-radius: 18px; padding: 20px; }
+    .card-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    h1 { margin-top: 0; }
+    .muted { color: #5a6d60; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .chip { background: #edf6e6; border: 1px solid #cfe1c4; border-radius: 999px; padding: 4px 10px; font-size: 0.84rem; }
+    .logout-btn { border: 1px solid #d9b8b8; background: #fff2f2; color: #8f2d2d; border-radius: 10px; padding: 8px 12px; font-family: inherit; font-size: 0.86rem; font-weight: 700; cursor: pointer; }
+    .logout-btn:hover { background: #ffe8e8; }
+    .confirm-modal { position: fixed; inset: 0; z-index: 140; display: none; }
+    .confirm-modal.is-open { display: block; }
+    .confirm-backdrop { position: absolute; inset: 0; background: rgba(16, 28, 20, 0.48); backdrop-filter: blur(3px); display: grid; place-items: center; padding: 16px; opacity: 0; transition: opacity 220ms ease; }
+    .confirm-modal.is-visible .confirm-backdrop { opacity: 1; }
+    .confirm-panel { width: min(420px, 94vw); background: #fff; border: 1px solid #d7e3d1; border-radius: 16px; padding: 18px; transform: translateY(12px) scale(0.97); opacity: 0; transition: transform 250ms cubic-bezier(0.22, 1, 0.36, 1), opacity 250ms ease; }
+    .confirm-modal.is-visible .confirm-panel { transform: translateY(0) scale(1); opacity: 1; }
+    .confirm-panel h3 { margin: 0 0 6px; font-size: 1.08rem; }
+    .confirm-panel p { margin: 0; color: #5a6d60; font-size: 0.92rem; }
+    .confirm-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; }
+    .confirm-btn { border: 1px solid #c6d8bd; background: #f3f8ef; color: #27573a; border-radius: 10px; padding: 8px 12px; font-family: inherit; font-size: 0.86rem; font-weight: 700; cursor: pointer; }
+    .confirm-btn.danger { border-color: #d9b8b8; background: #8f2d2d; color: #fff; }
+    a { color: #2f7d4e; text-decoration: none; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <site-header></site-header>
+  <div class="wrap">
+    <a href="/">بازگشت به صفحه اصلی</a>
+    <div class="card">
+      <div class="card-head">
+        <h1 id="name">پنل کاربری</h1>
+        <button type="button" class="logout-btn" id="logoutBtn">خروج از حساب</button>
+      </div>
+      <p class="muted" id="phone"></p>
+      <p>علایق شما:</p>
+      <div class="chips" id="interests"></div>
+    </div>
+  </div>
+
+  <div class="confirm-modal" id="logoutModal" aria-hidden="true">
+    <div class="confirm-backdrop" id="logoutBackdrop">
+      <div class="confirm-panel" role="dialog" aria-modal="true" aria-labelledby="logoutTitle">
+        <h3 id="logoutTitle">از حساب کاربری خارج می‌شوید؟</h3>
+        <p>اگر خارج شوید، برای ورود دوباره باید شماره خود را تایید کنید.</p>
+        <div class="confirm-actions">
+          <button type="button" class="confirm-btn" id="cancelLogoutBtn">انصراف</button>
+          <button type="button" class="confirm-btn danger" id="confirmLogoutBtn">بله، خروج</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/components/site-header.js"></script>
+  <script>
+    const logoutBtn = document.getElementById('logoutBtn');
+    const logoutModal = document.getElementById('logoutModal');
+    const logoutBackdrop = document.getElementById('logoutBackdrop');
+    const cancelLogoutBtn = document.getElementById('cancelLogoutBtn');
+    const confirmLogoutBtn = document.getElementById('confirmLogoutBtn');
+
+    const openLogoutModal = () => {
+      if (!logoutModal) return;
+      logoutModal.classList.add('is-open');
+      document.body.style.overflow = 'hidden';
+      requestAnimationFrame(() => logoutModal.classList.add('is-visible'));
+    };
+
+    const closeLogoutModal = () => {
+      if (!logoutModal) return;
+      logoutModal.classList.remove('is-visible');
+      setTimeout(() => {
+        logoutModal.classList.remove('is-open');
+        document.body.style.overflow = '';
+      }, 220);
+    };
+
+    if (logoutBtn) logoutBtn.addEventListener('click', openLogoutModal);
+    if (cancelLogoutBtn) cancelLogoutBtn.addEventListener('click', closeLogoutModal);
+    if (logoutBackdrop) {
+      logoutBackdrop.addEventListener('click', (event) => {
+        if (event.target === logoutBackdrop) closeLogoutModal();
+      });
+    }
+    if (confirmLogoutBtn) {
+      confirmLogoutBtn.addEventListener('click', () => {
+        localStorage.removeItem('golbaran_current_user');
+        window.location.href = '/';
+      });
+    }
+    window.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && logoutModal && logoutModal.classList.contains('is-open')) {
+        closeLogoutModal();
+      }
+    });
+
+    const user = JSON.parse(localStorage.getItem('golbaran_current_user') || 'null');
+    if (!user) {
+      document.getElementById('name').textContent = 'کاربری یافت نشد';
+      document.getElementById('phone').textContent = 'ابتدا از صفحه اصلی وارد شوید.';
+    } else {
+      document.getElementById('name').textContent = user.fullName;
+      document.getElementById('phone').textContent = `شماره تماس: ${user.phone}`;
+      const wrap = document.getElementById('interests');
+      (user.interests || []).forEach((item) => {
+        const el = document.createElement('span');
+        el.className = 'chip';
+        el.textContent = item;
+        wrap.appendChild(el);
+      });
+    }
+  </script>
+</body>
+</html>

@@ -4,10 +4,47 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>گلباران | فروشگاه گل و گیاه</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;800&display=swap" rel="stylesheet" />
   <style>
+    @font-face {
+      font-family: "RokhFaNum";
+      src: url("/fonts/RokhFaNum-Regular.ttf") format("truetype");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: "RokhFaNum";
+      src: url("/fonts/RokhFaNum-Medium.ttf") format("truetype");
+      font-weight: 500;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: "RokhFaNum";
+      src: url("/fonts/RokhFaNum-UltraBold.ttf") format("truetype");
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: "RokhFaNum";
+      src: url("/fonts/RokhFaNum-UltraBold.ttf") format("truetype");
+      font-weight: 800;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: "RokhFaNum";
+      src: url("/fonts/RokhFaNum-Black.ttf") format("truetype");
+      font-weight: 900;
+      font-style: normal;
+      font-display: swap;
+    }
+
     :root {
       --bg: #f6f8f2;
       --card: #ffffff;
@@ -33,13 +70,14 @@
     }
 
     body {
-      font-family: "Vazirmatn", sans-serif;
+      font-family: "RokhFaNum", Tahoma, "Segoe UI", sans-serif;
       background:
         radial-gradient(circle at 10% 10%, rgba(143, 191, 105, 0.2), transparent 25%),
         radial-gradient(circle at 90% 0%, rgba(242, 184, 75, 0.2), transparent 20%),
         var(--bg);
       color: var(--dark);
       line-height: 1.85;
+      padding-top: 88px;
     }
 
     .container {
@@ -48,8 +86,10 @@
     }
 
     .topbar {
-      position: sticky;
+      position: fixed;
       top: 0;
+      right: 0;
+      left: 0;
       z-index: 50;
       backdrop-filter: blur(10px);
       background: rgba(246, 248, 242, 0.88);
@@ -87,6 +127,7 @@
       align-items: center;
       gap: 22px;
       list-style: none;
+      position: relative;
     }
 
     .nav-links a {
@@ -100,10 +141,141 @@
       color: var(--primary);
     }
 
+    .nav-products {
+      position: relative;
+    }
+
+    .products-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 500;
+      cursor: pointer;
+      padding: 6px 0;
+      transition: color 0.25s ease;
+    }
+
+    .products-trigger svg {
+      transition: transform 0.25s ease;
+    }
+
+    .nav-products:hover .products-trigger,
+    .nav-products:focus-within .products-trigger {
+      color: var(--primary);
+    }
+
+    .mega-menu {
+      position: absolute;
+      top: calc(100% + 18px);
+      right: -12px;
+      width: min(840px, 90vw);
+      background: #fff;
+      border: 1px solid #d8e3d2;
+      border-radius: 20px;
+      box-shadow: 0 26px 42px rgba(24, 52, 35, 0.16);
+      padding: 18px;
+      display: grid;
+      grid-template-columns: 190px 1fr;
+      gap: 18px;
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: opacity 220ms ease, transform 220ms ease;
+    }
+
+    .nav-products:hover .mega-menu,
+    .nav-products:focus-within .mega-menu {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .nav-products:hover .products-trigger svg,
+    .nav-products:focus-within .products-trigger svg {
+      transform: rotate(180deg);
+    }
+
+    .mega-categories {
+      border-left: 1px solid #e4ecdf;
+      padding-left: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .mega-cat-btn {
+      border: none;
+      background: #f5f9f1;
+      color: #385842;
+      border-radius: 10px;
+      padding: 9px 11px;
+      text-align: right;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .mega-cat-btn.is-active {
+      background: linear-gradient(135deg, #2f7d4e, #245f3c);
+      color: #fff;
+    }
+
+    .mega-products-title {
+      font-size: 0.82rem;
+      color: #6b7f70;
+      margin-bottom: 10px;
+    }
+
+    .mega-products-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px 20px;
+    }
+
+    .mega-products-list a {
+      text-decoration: none;
+      color: #284937;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: color 0.2s ease, transform 0.2s ease;
+    }
+
+    .mega-products-list a::before {
+      content: "•";
+      color: #2f7d4e;
+      font-size: 1.05rem;
+      line-height: 1;
+    }
+
+    .mega-products-list a:hover {
+      color: #2f7d4e;
+      transform: translateX(-2px);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
     .btn {
       border: none;
       border-radius: 12px;
       padding: 11px 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
       font-family: inherit;
       font-size: 0.95rem;
       font-weight: 700;
@@ -178,8 +350,8 @@
     }
 
     .stat {
-      background: #fff;
-      border: 1px solid var(--line);
+      background: transparent;
+      border: none;
       border-radius: 12px;
       padding: 10px 14px;
       min-width: 120px;
@@ -200,7 +372,7 @@
       box-shadow: var(--shadow);
       background:
         linear-gradient(160deg, rgba(47, 125, 78, 0.18), rgba(47, 125, 78, 0.05)),
-        url("https://images.unsplash.com/photo-1463320726281-696a485928c7?auto=format&fit=crop&w=1300&q=80") center/cover;
+        url("/assets/hero-floral.svg") center/cover;
     }
 
     .hero-card {
@@ -218,6 +390,40 @@
     @keyframes floatCard {
       0%, 100% { transform: translateY(0); }
       50% { transform: translateY(-6px); }
+    }
+
+    .scroll-cue-wrap {
+      display: flex;
+      justify-content: center;
+      margin-top: 14px;
+    }
+
+    .scroll-cue {
+      width: 28px;
+      height: 42px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(47, 125, 78, 0.42);
+      display: grid;
+      place-items: start center;
+      padding-top: 8px;
+      text-decoration: none;
+      background: rgba(255, 255, 255, 0.4);
+    }
+
+    .scroll-cue-dot {
+      width: 7px;
+      height: 11px;
+      border-radius: 80% 80% 80% 80% / 95% 95% 65% 65%;
+      background: linear-gradient(180deg, #52a267, #2f7d4e);
+      transform-origin: center bottom;
+      animation: sproutDrop 1.45s ease-in-out infinite;
+    }
+
+    @keyframes sproutDrop {
+      0% { transform: translateY(0) rotate(0deg); opacity: 0.95; }
+      25% { transform: translateY(7px) rotate(-12deg); opacity: 0.9; }
+      70% { transform: translateY(14px) rotate(12deg); opacity: 0.3; }
+      100% { transform: translateY(0) rotate(0deg); opacity: 0.95; }
     }
 
     section {
@@ -264,9 +470,15 @@
       overflow: hidden;
     }
 
-    .category {
+    #categories .category {
       padding: 14px;
+      --card-tilt: 0deg;
+      transform: rotate(var(--card-tilt));
       transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    #categories .category {
+      margin-top: var(--card-shift, 0px);
     }
 
     .category:hover,
@@ -275,6 +487,8 @@
       transform: translateY(-4px);
       box-shadow: var(--shadow);
     }
+
+    #categories .category:hover { transform: translateY(-4px) rotate(0deg); }
 
     .category img,
     .product img {
@@ -348,6 +562,39 @@
       background: #edf6e6;
     }
 
+    #about .feature,
+    #about .testimonial {
+      background: transparent;
+      border: none;
+      box-shadow: none;
+    }
+
+    #about .feature .icon {
+      background: linear-gradient(145deg, rgba(47, 125, 78, 0.2), rgba(143, 191, 105, 0.15));
+      border: 1px solid rgba(47, 125, 78, 0.2);
+      animation: iconBloom 2.8s ease-in-out infinite;
+    }
+
+    #about .feature:nth-child(2) .icon {
+      animation-delay: 0.35s;
+    }
+
+    #about .feature:nth-child(3) .icon {
+      animation-delay: 0.7s;
+    }
+
+    @keyframes iconBloom {
+      0%, 100% {
+        transform: translateY(0) scale(1) rotate(0deg);
+      }
+      35% {
+        transform: translateY(-4px) scale(1.06) rotate(-5deg);
+      }
+      70% {
+        transform: translateY(2px) scale(0.98) rotate(5deg);
+      }
+    }
+
     .testimonial {
       padding: 18px;
       margin-top: 16px;
@@ -383,12 +630,147 @@
       font-size: 0.95rem;
     }
 
-    footer {
-      border-top: 1px solid var(--line);
-      padding: 18px 0 28px;
-      text-align: center;
+    .review-actions {
+      display: flex;
+      justify-content: end;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .review-nav-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid #bfd3b4;
+      background: #f0f7e9;
+      color: var(--primary-dark);
+      font-size: 1rem;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .reviews-stack {
+      position: relative;
+      height: 300px;
+      touch-action: pan-y;
+      user-select: none;
+    }
+
+    .review-card {
+      position: absolute;
+      inset: 0;
+      width: min(780px, 100%);
+      margin-inline: auto;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 12px;
+      box-shadow: 0 18px 30px rgba(31, 61, 43, 0.12);
+      transition: transform 460ms cubic-bezier(0.22, 1, 0.36, 1), opacity 460ms ease;
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 12px;
+      align-items: stretch;
+      cursor: grab;
+      will-change: transform, opacity;
+    }
+
+    .review-card:active {
+      cursor: grabbing;
+    }
+
+    .review-card img {
+      width: 100%;
+      height: 100%;
+      min-height: 150px;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 1px solid #d8e6ce;
+      background: #edf6e6;
+    }
+
+    .review-body {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .review-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .review-name {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--dark);
+    }
+
+    .review-rate {
+      font-size: 0.85rem;
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .review-card p {
       color: var(--muted);
       font-size: 0.9rem;
+      line-height: 1.8;
+    }
+
+    .review-product {
+      font-size: 0.82rem;
+      color: var(--primary-dark);
+      background: #edf6e6;
+      border: 1px solid #cfe1c4;
+      border-radius: 999px;
+      width: fit-content;
+      padding: 4px 10px;
+      font-weight: 700;
+    }
+
+    .site-footer {
+      border-top: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.92), rgba(232, 241, 223, 0.85));
+      padding: 26px 0 22px;
+      margin-top: 14px;
+    }
+
+    .site-footer-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    .site-footer h4 {
+      font-size: 0.96rem;
+      margin-bottom: 8px;
+      color: var(--dark);
+    }
+
+    .site-footer p,
+    .site-footer a {
+      font-size: 0.88rem;
+      color: var(--muted);
+      text-decoration: none;
+      line-height: 1.9;
+    }
+
+    .site-footer a:hover {
+      color: var(--primary);
+    }
+
+    .site-footer-copy {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed #cfe0c4;
+      color: var(--muted);
+      font-size: 0.84rem;
+      text-align: center;
     }
 
     @media (max-width: 980px) {
@@ -412,6 +794,10 @@
     }
 
     @media (max-width: 700px) {
+      .site-footer-grid {
+        grid-template-columns: 1fr;
+      }
+
       .nav-links {
         display: none;
       }
@@ -420,28 +806,53 @@
         grid-template-columns: 1fr;
       }
 
+      .reviews-stack {
+        height: 360px;
+      }
+
+      .review-card {
+        grid-template-columns: 1fr;
+      }
+
+      .review-card img {
+        min-height: 170px;
+      }
+
       .section-head {
         flex-direction: column;
         align-items: start;
+      }
+
+    }
+
+
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(28px) scale(0.985);
+      transition: opacity 700ms ease, transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+
+    .reveal-on-scroll.is-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal-on-scroll {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+
+      .scroll-cue-dot {
+        animation: none;
       }
     }
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <nav class="container nav">
-      <div class="logo">
-        <span class="logo-badge">🌿</span>
-        <span>گلباران</span>
-      </div>
-      <ul class="nav-links">
-        <li><a href="/products.html">محصولات</a></li>
-        <li><a href="#categories">دسته بندی</a></li>
-        <li><a href="#about">چرا ما؟</a></li>
-      </ul>
-      <button class="btn btn-primary">ثبت سفارش</button>
-    </nav>
-  </header>
+  <site-header></site-header>
 
   <main>
     <section class="hero">
@@ -454,7 +865,7 @@
             با بسته بندی حرفه ای و مشاوره نگهداری، خریدی راحت و مطمئن تجربه کن.
           </p>
           <div class="hero-actions">
-            <button class="btn btn-primary" onclick="location.href='/products.html'">مشاهده محصولات</button>
+            <a class="btn btn-primary" href="/products.html">مشاهده محصولات</a>
             <button class="btn btn-secondary">مشاوره رایگان</button>
           </div>
           <div class="stats">
@@ -480,6 +891,11 @@
           </div>
         </div>
       </div>
+      <div class="scroll-cue-wrap">
+        <a class="scroll-cue" href="#categories" aria-label="اسکرول به پایین">
+          <span class="scroll-cue-dot"></span>
+        </a>
+      </div>
     </section>
 
     <section id="categories">
@@ -490,22 +906,22 @@
         </div>
         <div class="category-grid">
           <article class="category">
-            <img src="https://images.unsplash.com/photo-1485955900006-10f4d324d411?auto=format&fit=crop&w=900&q=80" alt="گیاهان آپارتمانی" />
+            <img loading="lazy" decoding="async" src="/assets/product-a.svg" alt="گیاهان آپارتمانی" />
             <h3>گیاهان آپارتمانی</h3>
             <p>سبز، مقاوم و مناسب خانه های کم نور</p>
           </article>
           <article class="category">
-            <img src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=900&q=80" alt="باکس گل هدیه" />
+            <img loading="lazy" decoding="async" src="/assets/product-b.svg" alt="باکس گل هدیه" />
             <h3>باکس گل هدیه</h3>
             <p>خاص برای تولد، سالگرد و مناسبت های عاشقانه</p>
           </article>
           <article class="category">
-            <img src="https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?auto=format&fit=crop&w=900&q=80" alt="گل شاخه ای" />
+            <img loading="lazy" decoding="async" src="/assets/product-a.svg" alt="گل شاخه ای" />
             <h3>گل شاخه ای</h3>
             <p>تازه و روزانه از بهترین گلخانه ها</p>
           </article>
           <article class="category">
-            <img src="https://images.unsplash.com/photo-1488330890490-c291ecf62571?auto=format&fit=crop&w=900&q=80" alt="گلدان و اکسسوری" />
+            <img loading="lazy" decoding="async" src="/assets/product-b.svg" alt="گلدان و اکسسوری" />
             <h3>گلدان و اکسسوری</h3>
             <p>ست کامل دکور سبز برای خانه یا محل کار</p>
           </article>
@@ -521,7 +937,7 @@
         </div>
         <div class="product-grid">
           <article class="product">
-            <img src="https://images.unsplash.com/photo-1470167290877-7d5d3446de4c?auto=format&fit=crop&w=900&q=80" alt="پتوس طلایی" />
+            <img loading="lazy" decoding="async" src="/assets/product-a.svg" alt="پتوس طلایی" />
             <h3>پتوس طلایی</h3>
             <p>گیاه همیشه سبز و مناسب افراد پرمشغله</p>
             <div class="price-row">
@@ -530,7 +946,7 @@
             </div>
           </article>
           <article class="product">
-            <img src="https://images.unsplash.com/photo-1463320898484-cdee8141c787?auto=format&fit=crop&w=900&q=80" alt="باکس رز میکس" />
+            <img loading="lazy" decoding="async" src="/assets/product-b.svg" alt="باکس رز میکس" />
             <h3>باکس رز میکس</h3>
             <p>ترکیب رنگی چشم نواز با جعبه لاکچری</p>
             <div class="price-row">
@@ -539,7 +955,7 @@
             </div>
           </article>
           <article class="product">
-            <img src="https://images.unsplash.com/photo-1455659817273-f96807779a8a?auto=format&fit=crop&w=900&q=80" alt="فیکوس الاستیکا" />
+            <img loading="lazy" decoding="async" src="/assets/product-a.svg" alt="فیکوس الاستیکا" />
             <h3>فیکوس الاستیکا</h3>
             <p>برگ های پهن و فوق العاده برای دکور مدرن</p>
             <div class="price-row">
@@ -575,13 +991,60 @@
           </article>
         </div>
 
-        <article class="testimonial">
-          <p>
-            سفارشم دقیقاً همون چیزی بود که توی عکس دیده بودم. بسته بندی عالی، ارسال سریع و
-            پشتیبانی خیلی خوش برخورد. قطعاً دوباره از گلباران خرید می کنم.
-          </p>
-          <strong>الهام رضایی - مشتری وفادار</strong>
-        </article>
+      </div>
+    </section>
+
+    <section id="reviews">
+      <div class="container">
+        <div class="section-head">
+          <h2>نظرات مشتریان</h2>
+          <p>بازخورد واقعی از تجربه خرید گل و گیاه از گلباران.</p>
+        </div>
+        <div class="review-actions">
+          <button class="review-nav-btn" id="reviewPrev" aria-label="کارت قبلی">→</button>
+          <button class="review-nav-btn" id="reviewNext" aria-label="کارت بعدی">←</button>
+        </div>
+        <div class="reviews-stack" id="reviewsStack">
+          <article class="review-card">
+            <img loading="lazy" decoding="async" src="/assets/product-a.svg" alt="عکس ارسالی مشتری از پتوس ابلق" />
+            <div class="review-body">
+              <div>
+                <div class="review-head">
+                  <span class="review-name">مریم قاسمی</span>
+                  <span class="review-rate">⭐ ۴.۹</span>
+                </div>
+                <p>پتوس ابلق دقیقا سالم و هم اندازه عکس رسید. بسته بندی واقعا حرفه ای بود.</p>
+              </div>
+              <span class="review-product">محصول خریداری شده: پتوس ابلق</span>
+            </div>
+          </article>
+          <article class="review-card">
+            <img loading="lazy" decoding="async" src="/assets/product-b.svg" alt="عکس ارسالی مشتری از باکس رز پریمیوم" />
+            <div class="review-body">
+              <div>
+                <div class="review-head">
+                  <span class="review-name">رضا نادری</span>
+                  <span class="review-rate">⭐ ۵.۰</span>
+                </div>
+                <p>برای هدیه سالگرد باکس رز گرفتم، کیفیت گل ها عالی بود و به موقع هم تحویل شد.</p>
+              </div>
+              <span class="review-product">محصول خریداری شده: باکس رز پریمیوم</span>
+            </div>
+          </article>
+          <article class="review-card">
+            <img loading="lazy" decoding="async" src="/assets/product-a.svg" alt="عکس ارسالی مشتری از فیکوس الاستیکا" />
+            <div class="review-body">
+              <div>
+                <div class="review-head">
+                  <span class="review-name">الهه میرزایی</span>
+                  <span class="review-rate">⭐ ۴.۸</span>
+                </div>
+                <p>پشتیبانی خیلی خوب راهنمایی کرد برای نگهداری فیکوس. قطعا دوباره سفارش میدم.</p>
+              </div>
+              <span class="review-product">محصول خریداری شده: فیکوس الاستیکا</span>
+            </div>
+          </article>
+        </div>
       </div>
     </section>
 
@@ -596,8 +1059,265 @@
     </div>
   </main>
 
-  <footer>
-    <div class="container">© ۱۴۰۵ - فروشگاه گل و گیاه گلباران | طراحی شده با عشق به طبیعت</div>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer-grid">
+        <div>
+          <h4>گلباران</h4>
+          <p>فروشگاه آنلاین گل و گیاه با ارسال سریع، تضمین تازگی و مشاوره نگهداری.</p>
+        </div>
+        <div>
+          <h4>دسترسی سریع</h4>
+          <p><a href="/">خانه</a></p>
+          <p><a href="/products.html">محصولات</a></p>
+          <p><a href="/product-detail.html?id=pothos">جزئیات محصول</a></p>
+        </div>
+        <div>
+          <h4>ارتباط با ما</h4>
+          <p>تلفن: ۰۲۱-۸۸۸۸۰۰۰۰</p>
+          <p>واتساپ: ۰۹۱۲۰۰۰۰۰۰۰</p>
+          <p>پشتیبانی: هر روز ۹ تا ۲۲</p>
+        </div>
+      </div>
+      <div class="site-footer-copy">© ۱۴۰۵ گلباران - طراحی شده با عشق به طبیعت</div>
+    </div>
   </footer>
+
+  <gift-auth-modal id="giftModal"></gift-auth-modal>
+
+  <script src="/components/site-header.js"></script>
+  <script src="/components/gift-modal.js"></script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const openGiftModalBtn = document.getElementById("openGiftModal");
+      const userPanelBtn = document.getElementById("userPanelBtn");
+      const userPanelName = document.getElementById("userPanelName");
+      const giftModalEl = document.getElementById("giftModal");
+      const megaCategoriesEl = document.getElementById("megaCategories");
+      const megaProductsListEl = document.getElementById("megaProductsList");
+      const megaProductsTitleEl = document.getElementById("megaProductsTitle");
+
+      const megaProductsData = {
+        apartment: {
+          title: "محصولات گیاهان آپارتمانی",
+          items: [
+            { label: "پتوس طلایی", href: "/product-detail.html?id=pothos" },
+            { label: "فیکوس الاستیکا", href: "/product-detail.html?id=ficus" },
+            { label: "مونسترا برگ پهن", href: "/product-detail.html?id=pothos" },
+            { label: "زامیفولیا سبز", href: "/product-detail.html?id=ficus" }
+          ]
+        },
+        "flower-box": {
+          title: "محصولات باکس گل",
+          items: [
+            { label: "باکس رز کلاسیک", href: "/product-detail.html?id=rose-box" },
+            { label: "باکس صورتی لوکس", href: "/product-detail.html?id=pink-box" },
+            { label: "باکس ترکیبی ویژه", href: "/product-detail.html?id=rose-box" },
+            { label: "باکس تبریک خاص", href: "/product-detail.html?id=pink-box" }
+          ]
+        },
+        bouquet: {
+          title: "محصولات دسته گل",
+          items: [
+            { label: "دسته گل عروسی", href: "/product-detail.html?id=bouquet" },
+            { label: "دسته گل تولد", href: "/product-detail.html?id=bouquet" },
+            { label: "دسته گل عاشقانه", href: "/product-detail.html?id=bouquet" },
+            { label: "دسته گل رسمی", href: "/product-detail.html?id=bouquet" }
+          ]
+        },
+        vase: {
+          title: "محصولات گل گلدانی",
+          items: [
+            { label: "گلدان سرامیکی سفید", href: "/product-detail.html?id=vase" },
+            { label: "گلدان طلایی دکوراتیو", href: "/product-detail.html?id=vase" },
+            { label: "گلدان مینیمال رومیزی", href: "/product-detail.html?id=vase" },
+            { label: "ست گلدان هدیه", href: "/product-detail.html?id=vase" }
+          ]
+        }
+      };
+
+      const renderMegaProducts = (categoryKey) => {
+        const data = megaProductsData[categoryKey];
+        if (!data || !megaProductsListEl || !megaProductsTitleEl || !megaCategoriesEl) return;
+        megaProductsTitleEl.textContent = data.title;
+        megaProductsListEl.innerHTML = data.items
+          .map((item) => `<li><a href="${item.href}">${item.label}</a></li>`)
+          .join("");
+        megaCategoriesEl.querySelectorAll(".mega-cat-btn").forEach((button) => {
+          button.classList.toggle("is-active", button.dataset.category === categoryKey);
+        });
+      };
+
+      const setHeaderUser = (user) => {
+        if (!user || !user.fullName) return;
+        if (userPanelName) userPanelName.textContent = user.fullName;
+        if (userPanelBtn) userPanelBtn.style.display = "inline-flex";
+        if (openGiftModalBtn) openGiftModalBtn.style.display = "none";
+      };
+
+      const safeParse = (raw, fallback = null) => {
+        try {
+          return JSON.parse(raw);
+        } catch (_) {
+          return fallback;
+        }
+      };
+
+      const currentUser = safeParse(localStorage.getItem("golbaran_current_user"), null);
+      if (currentUser) setHeaderUser(currentUser);
+      if (giftModalEl) {
+        giftModalEl.addEventListener("auth-success", (event) => {
+          setHeaderUser(event.detail);
+        });
+      }
+      const openGiftModal = () => {
+        const modal = document.getElementById("giftModal");
+        if (!modal) return;
+        if (typeof modal.open === "function") {
+          modal.open();
+          return;
+        }
+        modal.classList.add("is-open");
+        modal.classList.add("is-visible");
+        document.body.style.overflow = "hidden";
+      };
+
+      window.__openGiftModal = openGiftModal;
+
+      if (openGiftModalBtn) {
+        openGiftModalBtn.addEventListener("click", openGiftModal);
+      }
+      document.addEventListener("click", (event) => {
+        const trigger = event.target.closest("#openGiftModal");
+        if (!trigger) return;
+        event.preventDefault();
+        openGiftModal();
+      });
+
+      if (megaCategoriesEl) {
+        renderMegaProducts("apartment");
+        megaCategoriesEl.querySelectorAll(".mega-cat-btn").forEach((button) => {
+          button.addEventListener("mouseenter", () => {
+            renderMegaProducts(button.dataset.category);
+          });
+          button.addEventListener("focus", () => {
+            renderMegaProducts(button.dataset.category);
+          });
+          button.addEventListener("click", () => {
+            renderMegaProducts(button.dataset.category);
+          });
+        });
+      }
+
+      const categoryCards = document.querySelectorAll("#categories .category");
+      categoryCards.forEach((card) => {
+        const tilt = (Math.random() * 5 - 2.5).toFixed(2);
+        const shift = (Math.random() * 8 - 4).toFixed(1);
+        card.style.setProperty("--card-tilt", `${tilt}deg`);
+        card.style.setProperty("--card-shift", `${shift}px`);
+      });
+
+      const reviewsStack = document.getElementById("reviewsStack");
+      if (reviewsStack) {
+        const reviewCards = Array.from(reviewsStack.querySelectorAll(".review-card"));
+        const prevBtn = document.getElementById("reviewPrev");
+        const nextBtn = document.getElementById("reviewNext");
+        let activeIndex = 0;
+        let dragStartX = 0;
+        let dragDelta = 0;
+        let isDragging = false;
+
+        const drawStack = () => {
+          reviewCards.forEach((card, idx) => {
+            const offset = (idx - activeIndex + reviewCards.length) % reviewCards.length;
+            const depth = Math.min(offset, 3);
+            const y = depth * 12;
+            const scale = 1 - depth * 0.04;
+            const rotate = depth === 0 ? 0 : (depth % 2 ? -1.3 : 1.3);
+            card.style.zIndex = String(20 - depth);
+            card.style.opacity = depth > 2 ? "0" : "1";
+            card.style.transform = `translateY(${y}px) scale(${scale}) rotate(${rotate}deg)`;
+          });
+        };
+
+        const nextCard = () => {
+          activeIndex = (activeIndex + 1) % reviewCards.length;
+          drawStack();
+        };
+
+        const prevCard = () => {
+          activeIndex = (activeIndex - 1 + reviewCards.length) % reviewCards.length;
+          drawStack();
+        };
+
+        const topCard = () => reviewCards[activeIndex];
+
+        const onPointerDown = (event) => {
+          const card = topCard();
+          if (!card || event.target.closest(".review-nav-btn")) return;
+          isDragging = true;
+          dragStartX = event.clientX;
+          dragDelta = 0;
+          card.setPointerCapture(event.pointerId);
+          card.style.transition = "none";
+        };
+
+        const onPointerMove = (event) => {
+          if (!isDragging) return;
+          dragDelta = event.clientX - dragStartX;
+          const card = topCard();
+          if (!card) return;
+          const rotate = dragDelta * 0.07;
+          card.style.transform = `translateX(${dragDelta}px) rotate(${rotate}deg)`;
+        };
+
+        const onPointerUp = (event) => {
+          if (!isDragging) return;
+          isDragging = false;
+          const card = topCard();
+          if (!card) return;
+          card.releasePointerCapture(event.pointerId);
+          card.style.transition = "";
+          if (Math.abs(dragDelta) > 70) {
+            card.style.transform = `translateX(${dragDelta > 0 ? 380 : -380}px) rotate(${dragDelta > 0 ? 16 : -16}deg)`;
+            setTimeout(nextCard, 170);
+          } else {
+            drawStack();
+          }
+        };
+
+        reviewsStack.addEventListener("pointerdown", onPointerDown);
+        reviewsStack.addEventListener("pointermove", onPointerMove);
+        reviewsStack.addEventListener("pointerup", onPointerUp);
+        reviewsStack.addEventListener("pointercancel", onPointerUp);
+        if (nextBtn) nextBtn.addEventListener("click", nextCard);
+        if (prevBtn) prevBtn.addEventListener("click", prevCard);
+        drawStack();
+      }
+
+      const targets = document.querySelectorAll("main section, main article, .card, .feature, .testimonial, .cta, footer");
+      targets.forEach((el) => el.classList.add("reveal-on-scroll"));
+
+
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        targets.forEach((el) => el.classList.add("is-visible"));
+        return;
+      }
+
+      const observer = new IntersectionObserver((entries, obs) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("is-visible");
+          obs.unobserve(entry.target);
+        });
+      }, { threshold: 0.14, rootMargin: "0px 0px -10% 0px" });
+
+      targets.forEach((el, i) => {
+        el.style.transitionDelay = `${Math.min(i * 45, 260)}ms`;
+        observer.observe(el);
+      });
+    });
+  </script>
 </body>
 </html>

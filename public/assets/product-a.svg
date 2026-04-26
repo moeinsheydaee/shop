@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <defs>
+    <linearGradient id="a" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f2f8e8"/>
+      <stop offset="100%" stop-color="#d5e8c1"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#a)"/>
+  <ellipse cx="420" cy="380" rx="220" ry="130" fill="#8fbe6b" fill-opacity="0.55"/>
+  <circle cx="420" cy="230" r="125" fill="#2f7d4e" fill-opacity="0.75"/>
+  <rect x="355" y="360" width="130" height="120" rx="14" fill="#b57b3c"/>
+</svg>

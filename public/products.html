@@ -4,10 +4,47 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>محصولات | گلباران</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;800&display=swap" rel="stylesheet" />
   <style>
+    @font-face {
+      font-family: "RokhFaNum";
+      src: url("/fonts/RokhFaNum-Regular.ttf") format("truetype");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: "RokhFaNum";
+      src: url("/fonts/RokhFaNum-Medium.ttf") format("truetype");
+      font-weight: 500;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: "RokhFaNum";
+      src: url("/fonts/RokhFaNum-UltraBold.ttf") format("truetype");
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: "RokhFaNum";
+      src: url("/fonts/RokhFaNum-UltraBold.ttf") format("truetype");
+      font-weight: 800;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: "RokhFaNum";
+      src: url("/fonts/RokhFaNum-Black.ttf") format("truetype");
+      font-weight: 900;
+      font-style: normal;
+      font-display: swap;
+    }
+
     :root {
       --bg: #f5f7ef;
       --surface: #ffffff;
@@ -30,7 +67,7 @@
     }
 
     body {
-      font-family: "Vazirmatn", sans-serif;
+      font-family: "RokhFaNum", Tahoma, "Segoe UI", sans-serif;
       background:
         radial-gradient(circle at 8% 0%, rgba(143, 191, 105, 0.22), transparent 24%),
         radial-gradient(circle at 95% 10%, rgba(217, 145, 28, 0.16), transparent 21%),
@@ -152,7 +189,7 @@
       min-height: 220px;
       background:
         linear-gradient(150deg, rgba(36, 97, 61, 0.52), rgba(0, 0, 0, 0.14)),
-        url("https://images.unsplash.com/photo-1455656678494-4d1b5f3e7ad4?auto=format&fit=crop&w=900&q=80") center/cover;
+        url("/assets/hero-floral.svg") center/cover;
       position: relative;
     }
 
@@ -299,6 +336,10 @@
       font-family: inherit;
       font-weight: 700;
       cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .btn-primary {
@@ -313,12 +354,45 @@
       border: 1px solid #c7d7c0;
     }
 
-    footer {
+    .site-footer {
       border-top: 1px solid var(--line);
-      padding: 20px 0 26px;
-      text-align: center;
-      color: var(--muted);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.92), rgba(232, 241, 223, 0.85));
+      padding: 26px 0 22px;
+      margin-top: 14px;
+    }
+
+    .site-footer-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    .site-footer h4 {
+      font-size: 0.96rem;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+
+    .site-footer p,
+    .site-footer a {
       font-size: 0.88rem;
+      color: var(--muted);
+      text-decoration: none;
+      line-height: 1.9;
+    }
+
+    .site-footer a:hover {
+      color: var(--primary);
+    }
+
+    .site-footer-copy {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed #cfe0c4;
+      color: var(--muted);
+      font-size: 0.84rem;
+      text-align: center;
     }
 
     @media (max-width: 1040px) {
@@ -344,6 +418,10 @@
     }
 
     @media (max-width: 680px) {
+      .site-footer-grid {
+        grid-template-columns: 1fr;
+      }
+
       .menu {
         display: none;
       }
@@ -352,24 +430,31 @@
         grid-template-columns: 1fr;
       }
     }
+
+
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(28px) scale(0.985);
+      transition: opacity 700ms ease, transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+
+    .reveal-on-scroll.is-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal-on-scroll {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+    }
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <nav class="container nav">
-      <a class="brand" href="/">
-        <span class="badge">🌿</span>
-        <span>گلباران</span>
-      </a>
-      <ul class="menu">
-        <li><a href="/">خانه</a></li>
-        <li><a class="active" href="/products.html">محصولات</a></li>
-        <li><a href="/">دسته‌بندی</a></li>
-        <li><a href="/">تماس</a></li>
-      </ul>
-      <button class="btn btn-ghost">سبد خرید</button>
-    </nav>
-  </header>
+  <site-header></site-header>
 
   <main class="container">
     <section class="hero">
@@ -440,65 +525,111 @@
 
         <div class="grid">
           <article class="card">
-            <img src="https://images.unsplash.com/photo-1485955900006-10f4d324d411?auto=format&fit=crop&w=900&q=80" alt="پتوس ابلق" />
+            <img loading="lazy" decoding="async" src="/assets/product-a.svg" alt="پتوس ابلق" />
             <h3>پتوس ابلق ممتاز</h3>
             <p>گیاه کم‌دردسر برای نور متوسط، مناسب اتاق نشیمن و دفتر کار.</p>
             <div class="meta"><span>⭐ ۴.۸</span><span>ارسال امروز</span></div>
             <div class="price">۸۹۰٬۰۰۰ تومان</div>
-            <div class="actions"><button class="btn btn-primary">افزودن به سبد</button><button class="btn btn-ghost">جزئیات</button></div>
+            <div class="actions"><button class="btn btn-primary">افزودن به سبد</button><a class="btn btn-ghost" href="/product-detail.html?id=pothos">جزئیات</a></div>
           </article>
 
           <article class="card">
-            <img src="https://images.unsplash.com/photo-1463320898484-cdee8141c787?auto=format&fit=crop&w=900&q=80" alt="باکس رز" />
+            <img loading="lazy" decoding="async" src="/assets/product-b.svg" alt="باکس رز" />
             <h3>باکس رز پریمیوم</h3>
             <p>ترکیب رز هلندی با بسته‌بندی لوکس برای تولد و سالگرد.</p>
             <div class="meta"><span>⭐ ۴.۹</span><span>پرفروش</span></div>
             <div class="price">۱٬۷۹۰٬۰۰۰ تومان</div>
-            <div class="actions"><button class="btn btn-primary">افزودن به سبد</button><button class="btn btn-ghost">جزئیات</button></div>
+            <div class="actions"><button class="btn btn-primary">افزودن به سبد</button><a class="btn btn-ghost" href="/product-detail.html?id=rose-box">جزئیات</a></div>
           </article>
 
           <article class="card">
-            <img src="https://images.unsplash.com/photo-1455659817273-f96807779a8a?auto=format&fit=crop&w=900&q=80" alt="فیکوس" />
+            <img loading="lazy" decoding="async" src="/assets/product-a.svg" alt="فیکوس" />
             <h3>فیکوس الاستیکا</h3>
             <p>برگ‌های پهن و براق برای دکورهای مدرن با نگهداری ساده.</p>
             <div class="meta"><span>⭐ ۴.۷</span><span>ضمانت تازگی</span></div>
             <div class="price">۱٬۱۲۰٬۰۰۰ تومان</div>
-            <div class="actions"><button class="btn btn-primary">افزودن به سبد</button><button class="btn btn-ghost">جزئیات</button></div>
+            <div class="actions"><button class="btn btn-primary">افزودن به سبد</button><a class="btn btn-ghost" href="/product-detail.html?id=ficus">جزئیات</a></div>
           </article>
 
           <article class="card">
-            <img src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=900&q=80" alt="باکس گل صورتی" />
+            <img loading="lazy" decoding="async" src="/assets/product-b.svg" alt="باکس گل صورتی" />
             <h3>باکس گل صورتی</h3>
             <p>چیدمان لطیف با کارت تبریک شخصی‌سازی‌شده و روبان ساتن.</p>
             <div class="meta"><span>⭐ ۴.۶</span><span>هدیه‌محور</span></div>
             <div class="price">۱٬۴۵۰٬۰۰۰ تومان</div>
-            <div class="actions"><button class="btn btn-primary">افزودن به سبد</button><button class="btn btn-ghost">جزئیات</button></div>
+            <div class="actions"><button class="btn btn-primary">افزودن به سبد</button><a class="btn btn-ghost" href="/product-detail.html?id=pink-box">جزئیات</a></div>
           </article>
 
           <article class="card">
-            <img src="https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?auto=format&fit=crop&w=900&q=80" alt="دسته گل شاخه ای" />
+            <img loading="lazy" decoding="async" src="/assets/product-a.svg" alt="دسته گل شاخه ای" />
             <h3>دسته گل رز و لیلیوم</h3>
             <p>گل‌آرایی کلاسیک و شیک با ماندگاری بالا و عطر دلنشین.</p>
             <div class="meta"><span>⭐ ۴.۹</span><span>آماده ارسال</span></div>
             <div class="price">۲٬۱۰۰٬۰۰۰ تومان</div>
-            <div class="actions"><button class="btn btn-primary">افزودن به سبد</button><button class="btn btn-ghost">جزئیات</button></div>
+            <div class="actions"><button class="btn btn-primary">افزودن به سبد</button><a class="btn btn-ghost" href="/product-detail.html?id=bouquet">جزئیات</a></div>
           </article>
 
           <article class="card">
-            <img src="https://images.unsplash.com/photo-1488330890490-c291ecf62571?auto=format&fit=crop&w=900&q=80" alt="گلدان دکوری" />
+            <img loading="lazy" decoding="async" src="/assets/product-b.svg" alt="گلدان دکوری" />
             <h3>گلدان سرامیکی مدرن</h3>
             <p>مناسب پتوس و سانسوریا، با لعاب مقاوم و طراحی مینیمال.</p>
             <div class="meta"><span>⭐ ۴.۵</span><span>اکسسوری</span></div>
             <div class="price">۵۸۰٬۰۰۰ تومان</div>
-            <div class="actions"><button class="btn btn-primary">افزودن به سبد</button><button class="btn btn-ghost">جزئیات</button></div>
+            <div class="actions"><button class="btn btn-primary">افزودن به سبد</button><a class="btn btn-ghost" href="/product-detail.html?id=vase">جزئیات</a></div>
           </article>
         </div>
       </section>
     </section>
   </main>
 
-  <footer>
-    © ۱۴۰۵ گلباران - انتخاب مطمئن برای خرید گل و گیاه
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer-grid">
+        <div>
+          <h4>گلباران</h4>
+          <p>فروشگاه آنلاین گل و گیاه با ارسال سریع، تضمین تازگی و مشاوره نگهداری.</p>
+        </div>
+        <div>
+          <h4>دسترسی سریع</h4>
+          <p><a href="/">خانه</a></p>
+          <p><a href="/products.html">محصولات</a></p>
+          <p><a href="/product-detail.html?id=pothos">جزئیات محصول</a></p>
+        </div>
+        <div>
+          <h4>ارتباط با ما</h4>
+          <p>تلفن: ۰۲۱-۸۸۸۸۰۰۰۰</p>
+          <p>واتساپ: ۰۹۱۲۰۰۰۰۰۰۰</p>
+          <p>پشتیبانی: هر روز ۹ تا ۲۲</p>
+        </div>
+      </div>
+      <div class="site-footer-copy">© ۱۴۰۵ گلباران - طراحی شده با عشق به طبیعت</div>
+    </div>
   </footer>
+
+  <script src="/components/site-header.js"></script>
+  <script>
+    (function () {
+      const targets = document.querySelectorAll("main section, main article, .card, .feature, .testimonial, .cta, footer");
+      targets.forEach((el) => el.classList.add("reveal-on-scroll"));
+
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        targets.forEach((el) => el.classList.add("is-visible"));
+        return;
+      }
+
+      const observer = new IntersectionObserver((entries, obs) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("is-visible");
+          obs.unobserve(entry.target);
+        });
+      }, { threshold: 0.14, rootMargin: "0px 0px -10% 0px" });
+
+      targets.forEach((el, i) => {
+        el.style.transitionDelay = `${Math.min(i * 45, 260)}ms`;
+        observer.observe(el);
+      });
+    })();
+  </script>
 </body>
 </html>
